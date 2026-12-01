@@ -33,22 +33,15 @@ function hasWebGL(): boolean {
 
 export function SceneBackdrop() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { inspectMode } = useSceneControl();
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setEnabled(hasWebGL());
   }, []);
 
   return (
-    <div
-      aria-hidden={!inspectMode}
-      className={`fixed inset-0 bg-background transition-all duration-500 ${
-        inspectMode ? "z-30" : "z-0 pointer-events-none"
-      }`}
-    >
+    <div className="fixed inset-0 z-0 bg-background">
       {enabled && (
         <SceneErrorBoundary>
           <Suspense fallback={null}>
@@ -56,11 +49,7 @@ export function SceneBackdrop() {
           </Suspense>
         </SceneErrorBoundary>
       )}
-      <div
-        className={`veil pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-          inspectMode ? "opacity-25" : "opacity-100"
-        }`}
-      />
+      <div className="veil pointer-events-none absolute inset-0 opacity-65" />
     </div>
   );
 }

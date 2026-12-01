@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -16,8 +16,10 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SceneControlProvider, useSceneControl } from "@/three/SceneContext";
 import { SceneBackdrop } from "@/components/site/SceneBackdrop";
 import { Navbar } from "@/components/site/Navbar";
-import { Footer } from "@/components/site/Footer";
 import { SceneHudDock } from "@/components/site/SceneHudDock";
+import { SanctumRail } from "@/components/site/SanctumRail";
+import { SanctumOverlay } from "@/components/site/SanctumOverlay";
+import { MAX_FLIGHT_INDEX } from "@/three/sanctumFlight";
 
 function NotFoundComponent() {
   return (
@@ -134,22 +136,68 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function AppChrome() {
-  const { inspectMode } = useSceneControl();
+  const { inspectMode, targetProgressRef, stepStation } = useSceneControl();
+  const touchStartY = useRef<number | null>(null);
+
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      if (inspectMode) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+      e.preventDefault();
+      const delta = Math.max(-0.45, Math.min(0.45, e.deltaY * 0.0014));
+      targetProgressRef.current = Math.max(
+        0,
+        Math.min(MAX_FLIGHT_INDEX, targetProgressRef.current + delta)
+      );
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault();
+        stepStation(1);
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        stepStation(-1);
+      }
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (inspectMode) return;
+      touchStartY.current = e.touches[0]?.clientY ?? null;
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (inspectMode || touchStartY.current === null) return;
+      const endY = e.changedTouches[0]?.clientY ?? touchStartY.current;
+      const dy = touchStartY.current - endY;
+      touchStartY.current = null;
+      if (Math.abs(dy) > 36) stepStation(dy > 0 ? 1 : -1);
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [inspectMode, stepStation, targetProgressRef]);
 
   return (
-    <div className="relative min-h-screen bg-transparent text-foreground">
+    <div className="relative h-screen w-screen overflow-hidden bg-background text-foreground">
       <SceneBackdrop />
       <Navbar />
-      <div
-        className={`relative z-10 transition-opacity duration-500 ${
-          inspectMode ? "pointer-events-none opacity-10" : "opacity-100"
-        }`}
-      >
-        <main>
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+      <main className="sr-only">
+        <Outlet />
+      </main>
+      <SanctumOverlay />
+      <SanctumRail />
       <SceneHudDock />
       <Toaster theme="dark" position="bottom-left" />
     </div>

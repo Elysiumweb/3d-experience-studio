@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+import { MAX_FLIGHT_INDEX, SANCTUM_STATIONS, type SanctumStation } from "./sanctumFlight";
 
 interface SceneControlContextValue {
   inspectMode: boolean;
@@ -6,8 +7,13 @@ interface SceneControlContextValue {
   toggleInspectMode: () => void;
   manualExplode: boolean;
   toggleManualExplode: () => void;
-  chapterLabel: string;
-  setChapterLabel: (label: string) => void;
+  targetProgressRef: React.MutableRefObject<number>;
+  currentProgressRef: React.MutableRefObject<number>;
+  activeStationIndex: number;
+  activeStation: SanctumStation;
+  syncActiveStation: (index: number) => void;
+  flyToStation: (index: number) => void;
+  stepStation: (delta: number) => void;
   pulseRef: React.MutableRefObject<number>;
   triggerPulse: () => void;
 }
@@ -17,9 +23,11 @@ const SceneControlContext = createContext<SceneControlContextValue | null>(null)
 export function SceneControlProvider({ children }: { children: ReactNode }) {
   const [inspectMode, setInspectMode] = useState(false);
   const [manualExplode, setManualExplode] = useState(false);
-  const [chapterLabel, setChapterLabelState] = useState("01 · Sanctuaire");
+  const [activeStationIndex, setActiveStationIndex] = useState(0);
+  const targetProgressRef = useRef(0);
+  const currentProgressRef = useRef(0);
   const pulseRef = useRef(0);
-  const lastChapterRef = useRef("01 · Sanctuaire");
+  const lastStationRef = useRef(0);
 
   const triggerPulse = useCallback(() => {
     pulseRef.current = 1;
@@ -35,12 +43,29 @@ export function SceneControlProvider({ children }: { children: ReactNode }) {
     pulseRef.current = 1;
   }, []);
 
-  const setChapterLabel = useCallback((label: string) => {
-    if (lastChapterRef.current !== label) {
-      lastChapterRef.current = label;
-      setChapterLabelState(label);
+  const syncActiveStation = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(MAX_FLIGHT_INDEX, Math.round(index)));
+    if (lastStationRef.current !== clamped) {
+      lastStationRef.current = clamped;
+      setActiveStationIndex(clamped);
     }
   }, []);
+
+  const flyToStation = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(MAX_FLIGHT_INDEX, index));
+    targetProgressRef.current = clamped;
+    setInspectMode(false);
+    pulseRef.current = 0.7;
+  }, []);
+
+  const stepStation = useCallback((delta: number) => {
+    const next = Math.max(0, Math.min(MAX_FLIGHT_INDEX, Math.round(targetProgressRef.current) + delta));
+    targetProgressRef.current = next;
+    setInspectMode(false);
+    pulseRef.current = 0.6;
+  }, []);
+
+  const activeStation = SANCTUM_STATIONS[activeStationIndex] ?? SANCTUM_STATIONS[0]!;
 
   return (
     <SceneControlContext.Provider
@@ -50,8 +75,13 @@ export function SceneControlProvider({ children }: { children: ReactNode }) {
         toggleInspectMode,
         manualExplode,
         toggleManualExplode,
-        chapterLabel,
-        setChapterLabel,
+        targetProgressRef,
+        currentProgressRef,
+        activeStationIndex,
+        activeStation,
+        syncActiveStation,
+        flyToStation,
+        stepStation,
         pulseRef,
         triggerPulse,
       }}

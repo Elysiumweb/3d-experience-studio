@@ -1,69 +1,59 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "./Button";
 import { useSceneControl } from "@/three/SceneContext";
+import { MAX_FLIGHT_INDEX } from "@/three/sanctumFlight";
 
 const NAV_LINKS = [
-  { to: "/", label: "Accueil" },
-  { to: "/equipe", label: "Équipe" },
-  { to: "/resultats", label: "Résultats" },
-  { to: "/boutique", label: "Boutique" },
+  { index: 0, to: "/", label: "Sanctuaire" },
+  { index: 2, to: "/", label: "Pôles" },
+  { index: 3, to: "/equipe", label: "Équipe" },
+  { index: 4, to: "/resultats", label: "Résultats" },
+  { index: 5, to: "/boutique", label: "Boutique" },
 ] as const;
 
 export function Navbar() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { inspectMode, setInspectMode } = useSceneControl();
+  const navigate = useNavigate();
+  const { inspectMode, activeStationIndex, flyToStation } = useSceneControl();
   const [open, setOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setProgress(Math.min(100, Math.max(0, (y / max) * 100)));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [pathname]);
-
-  useEffect(() => {
+  const goTo = (index: number, to: "/" | "/equipe" | "/resultats" | "/boutique" | "/recrutement") => {
+    flyToStation(index);
     setOpen(false);
-  }, [pathname]);
+    void navigate({ to });
+  };
+
+  const progress = (activeStationIndex / MAX_FLIGHT_INDEX) * 100;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-border bg-background/82 backdrop-blur-xl"
-          : "bg-gradient-to-b from-background/80 to-transparent"
-      } ${inspectMode ? "opacity-35 hover:opacity-100" : "opacity-100"}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b border-border/40 bg-background/55 backdrop-blur-md transition-opacity duration-400 ${
+        inspectMode ? "opacity-25 hover:opacity-100" : "opacity-100"
+      }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link
-          to="/"
-          onClick={() => setInspectMode(false)}
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-18 sm:px-8">
+        <button
+          type="button"
+          onClick={() => goTo(0, "/")}
           className="flex items-center gap-3 focus-visible:outline-none"
           aria-label="Elysium — Accueil"
         >
           <img
             src="/brand/logo-horizontal-white.png"
             alt="Elysium Esport"
-            className="h-7 w-auto object-contain sm:h-8"
+            className="h-6 w-auto object-contain sm:h-7"
           />
-        </Link>
+        </button>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
           {NAV_LINKS.map((item) => {
-            const active = pathname === item.to;
+            const active = activeStationIndex === item.index;
             return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setInspectMode(false)}
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => goTo(item.index, item.to)}
                 className={`group relative py-2 font-label text-xs font-semibold uppercase tracking-[0.26em] transition-colors ${
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
@@ -74,16 +64,14 @@ export function Navbar() {
                     active ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
-              </Link>
+              </button>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="gold" size="sm" asChild>
-            <Link to="/recrutement" onClick={() => setInspectMode(false)}>
-              Nous rejoindre <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+          <Button variant="gold" size="sm" onClick={() => goTo(6, "/recrutement")}>
+            Nous rejoindre <ArrowRight size={14} aria-hidden="true" />
           </Button>
         </div>
 
@@ -92,32 +80,35 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
-          className="clip-blade-sm inline-flex h-11 w-11 items-center justify-center border border-border text-foreground hover:border-primary hover:text-primary md:hidden"
+          className="clip-blade-sm inline-flex h-10 w-10 items-center justify-center border border-border text-foreground hover:border-primary hover:text-primary md:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background/95 px-5 py-6 backdrop-blur-2xl md:hidden">
+        <div className="border-t border-border bg-background/95 px-5 py-5 backdrop-blur-2xl md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Navigation mobile">
             {NAV_LINKS.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setInspectMode(false)}
-                className={`border-b border-border/50 py-3.5 font-display text-base font-bold uppercase tracking-widest ${
-                  pathname === item.to ? "text-primary" : "text-foreground"
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => goTo(item.index, item.to)}
+                className={`border-b border-border/50 py-3 text-left font-display text-sm font-bold uppercase tracking-widest ${
+                  activeStationIndex === item.index ? "text-primary" : "text-foreground"
                 }`}
               >
                 {item.label}
-              </Link>
+              </button>
             ))}
             <div className="pt-4">
-              <Button variant="gold" size="md" className="w-full" asChild>
-                <Link to="/recrutement" onClick={() => setInspectMode(false)}>
-                  Nous rejoindre <ArrowRight size={14} aria-hidden="true" />
-                </Link>
+              <Button
+                variant="gold"
+                size="md"
+                className="w-full"
+                onClick={() => goTo(6, "/recrutement")}
+              >
+                Nous rejoindre <ArrowRight size={14} aria-hidden="true" />
               </Button>
             </div>
           </nav>
@@ -126,7 +117,7 @@ export function Navbar() {
 
       <div className="pointer-events-none h-px w-full bg-border/30">
         <div
-          className="h-full bg-primary transition-[width] duration-150"
+          className="h-full bg-primary transition-[width] duration-500"
           style={{ width: `${progress}%` }}
         />
       </div>

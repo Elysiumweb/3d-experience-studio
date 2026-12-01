@@ -31,4 +31,4 @@ use the editor.
 
 ## Project architecture
 
-- **Persistent 3D emblem backdrop:** `SceneBackdrop` mounts a client-only lazy React Three Fiber `<Canvas>` inside `src/routes/__root.tsx` driven by `src/three/sceneTargets.ts` (pure TS choreography) and `src/three/emblemPath.ts` (verbatim official Elysium SVG path), so route transitions morph the 3D logo continuously without remounting WebGL or breaking SSR hydration.
+- **Full-viewport 100% 3D Sanctum world:** `SceneBackdrop` mounts a persistent client-only React Three Fiber `<Canvas>` in `src/routes/__root.tsx` driven by `src/three/sanctumFlight.ts` (pure TS 7-station Z-corridor camera & emblem choreography) and `src/three/emblemPath.ts` (verbatim official Elysium SVG path with zero surrounding rings), paired with floating spatial HUD overlays (`SanctumOverlay`, `SanctumRail`, `SceneHudDock`) and route-synced flight deep links.
