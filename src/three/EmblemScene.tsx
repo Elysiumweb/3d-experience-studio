@@ -1,7 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, Sparkles } from "@react-three/drei";
-import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
-import { ToneMappingMode } from "postprocessing";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
@@ -309,7 +307,7 @@ function EmblemMonument({
 
   return (
     <>
-      <pointLight ref={sweepLight} intensity={24} distance={14} decay={2} color="#fff2c9" />
+      <pointLight ref={sweepLight} intensity={14} distance={16} decay={2} color="#fff2c9" />
       <group ref={root}>
         <mesh position={[0, 0, -1.8]} renderOrder={-2}>
           <planeGeometry args={[11.5, 11.5]} />
@@ -571,14 +569,21 @@ export default function EmblemScene({ pathname }: { pathname: string }) {
       <Canvas
         dpr={[1, 1.75]}
         camera={{ position: [0, 0.05, 8.9], fov: 35, near: 0.1, far: 45 }}
-        gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
+        gl={{
+          antialias: true,
+          powerPreference: "high-performance",
+          alpha: false,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.12,
+        }}
       >
         <color attach="background" args={[BG]} />
         <fog attach="fog" args={[BG, 8.5, 22]} />
-        <ambientLight intensity={0.42} color="#fff5dc" />
-        <directionalLight position={[4.5, 6.5, 5.5]} intensity={2.6} color="#fff2d1" />
-        <pointLight position={[-4.5, -2.5, 3.2]} intensity={26} color={BRONZE} />
-        <pointLight position={[0.5, 3.5, -3.5]} intensity={24} color={GOLD} />
+        <ambientLight intensity={0.46} color="#fff5dc" />
+        <hemisphereLight args={["#fff2cf", "#2a2010", 0.55]} />
+        <directionalLight position={[4.5, 6.5, 5.5]} intensity={2.25} color="#fff2d1" />
+        <pointLight position={[-4.5, -2.5, 3.2]} intensity={14} distance={16} decay={2} color={BRONZE} />
+        <pointLight position={[0.5, 3.5, -3.5]} intensity={12} distance={16} decay={2} color={GOLD} />
 
         <Environment resolution={256} frames={1}>
           <Lightformer intensity={2.8} position={[0, 5.5, 2]} scale={[12, 3, 1]} color="#fff5d9" />
@@ -634,12 +639,6 @@ export default function EmblemScene({ pathname }: { pathname: string }) {
           opacity={0.72}
           color={GOLD_BRIGHT}
         />
-
-        <EffectComposer multisampling={0}>
-          <Bloom mipmapBlur luminanceThreshold={1.08} intensity={0.44} radius={0.62} />
-          <Vignette offset={0.28} darkness={0.45} />
-          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-        </EffectComposer>
 
         <ReadySignal onReady={() => wrapper.current?.setAttribute("data-scene-ready", "true")} />
       </Canvas>

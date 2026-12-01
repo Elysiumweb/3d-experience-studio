@@ -30,7 +30,7 @@ const P = (
 export const ROUTE_POSES: Record<string, ResponsivePose> = {
   "/": {
     desktop: P(2.48, 0.04, 0.94, 0, -0.16, 0, 0, 0.04, 9.1),
-    mobile: P(0, 1.25, 0.58, 0, 0, 0, 0, 0.15, 8.6),
+    mobile: P(0, 1.48, 0.5, 0, 0, 0, 0, 0.1, 8.8),
   },
   "/equipe": {
     desktop: P(2.85, 0.35, 0.84, 0.36, 0.38, -0.4, 0.45, 0.15, 9.4),

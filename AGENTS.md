@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- **Persistent 3D emblem backdrop:** `SceneBackdrop` mounts a client-only lazy React Three Fiber `<Canvas>` inside `src/routes/__root.tsx` driven by `src/three/sceneTargets.ts` (pure TS choreography) and `src/three/emblemPath.ts` (verbatim official Elysium SVG path), so route transitions morph the 3D logo continuously without remounting WebGL or breaking SSR hydration.
