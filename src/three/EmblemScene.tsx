@@ -170,7 +170,7 @@ function EmblemMonument({
     currentProgressRef.current = THREE.MathUtils.damp(
       currentProgressRef.current,
       targetProgressRef.current,
-      3.2,
+      4.6,
       dt
     );
     const velocity = (currentProgressRef.current - prevProg) / Math.max(0.001, dt);

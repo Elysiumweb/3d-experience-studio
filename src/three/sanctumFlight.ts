@@ -217,7 +217,7 @@ export function sampleFlight(progress: number, compact: boolean): FlightSample {
   );
 
   // Add dramatic mid-flight shard bloom while soaring between stations
-  const transitLift = Math.sin(frac * Math.PI) * 0.35;
+  const transitLift = frac <= 0 || frac >= 1 ? 0 : Math.sin(frac * Math.PI) * 0.35;
   const logoExplode = lerp(a.logoExplode, b.logoExplode, frac) + transitLift;
   const logoTiltY = lerp(a.logoTiltY, b.logoTiltY, frac);
 

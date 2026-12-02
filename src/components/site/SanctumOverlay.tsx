@@ -50,7 +50,7 @@ export function SanctumOverlay() {
         {activeStation.id === "sanctuaire" && (
           <div key="sanctuaire" className="pointer-events-auto max-w-xl">
             <p className="eyebrow mb-3 sm:mb-4">Esport Team — Est. 2026</p>
-            <h1 className="font-display text-[clamp(2.8rem,10vw,6.8rem)] font-black uppercase leading-[0.86]">
+            <h1 className="whitespace-nowrap font-display text-[clamp(2.6rem,6.4vw,5.5rem)] font-black uppercase leading-[0.88]">
               <RiseTitle text="ELYSIUM" className="text-gold" />
             </h1>
             <p className="mt-3 font-display text-sm font-semibold uppercase tracking-[0.38em] text-primary sm:mt-4 sm:text-xl">
