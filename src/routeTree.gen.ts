@@ -10,14 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ActusRouteImport } from './routes/actus'
+import { Route as AdversairesRouteImport } from './routes/adversaires'
 import { Route as BoutiqueRouteImport } from './routes/boutique'
+import { Route as CalendrierRouteImport } from './routes/calendrier'
+import { Route as CompetitionsRouteImport } from './routes/competitions'
 import { Route as EquipeRouteImport } from './routes/equipe'
+import { Route as MediasRouteImport } from './routes/medias'
+import { Route as PartenairesRouteImport } from './routes/partenaires'
+import { Route as PresseRouteImport } from './routes/presse'
 import { Route as RecrutementRouteImport } from './routes/recrutement'
 import { Route as ResultatsRouteImport } from './routes/resultats'
+import { Route as SoutenirRouteImport } from './routes/soutenir'
+import { Route as StaffRouteImport } from './routes/staff'
+import { Route as StatistiquesRouteImport } from './routes/statistiques'
+import { Route as SupportRouteImport } from './routes/support'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActusRoute = ActusRouteImport.update({
+  id: '/actus',
+  path: '/actus',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdversairesRoute = AdversairesRouteImport.update({
+  id: '/adversaires',
+  path: '/adversaires',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoutiqueRoute = BoutiqueRouteImport.update({
@@ -25,9 +52,34 @@ const BoutiqueRoute = BoutiqueRouteImport.update({
   path: '/boutique',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendrierRoute = CalendrierRouteImport.update({
+  id: '/calendrier',
+  path: '/calendrier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompetitionsRoute = CompetitionsRouteImport.update({
+  id: '/competitions',
+  path: '/competitions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EquipeRoute = EquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediasRoute = MediasRouteImport.update({
+  id: '/medias',
+  path: '/medias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartenairesRoute = PartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresseRoute = PresseRouteImport.update({
+  id: '/presse',
+  path: '/presse',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecrutementRoute = RecrutementRouteImport.update({
@@ -40,43 +92,163 @@ const ResultatsRoute = ResultatsRouteImport.update({
   path: '/resultats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SoutenirRoute = SoutenirRouteImport.update({
+  id: '/soutenir',
+  path: '/soutenir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatistiquesRoute = StatistiquesRouteImport.update({
+  id: '/statistiques',
+  path: '/statistiques',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/actus': typeof ActusRoute
+  '/adversaires': typeof AdversairesRoute
   '/boutique': typeof BoutiqueRoute
+  '/calendrier': typeof CalendrierRoute
+  '/competitions': typeof CompetitionsRoute
   '/equipe': typeof EquipeRoute
+  '/medias': typeof MediasRoute
+  '/partenaires': typeof PartenairesRoute
+  '/presse': typeof PresseRoute
   '/recrutement': typeof RecrutementRoute
   '/resultats': typeof ResultatsRoute
+  '/soutenir': typeof SoutenirRoute
+  '/staff': typeof StaffRoute
+  '/statistiques': typeof StatistiquesRoute
+  '/support': typeof SupportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/actus': typeof ActusRoute
+  '/adversaires': typeof AdversairesRoute
   '/boutique': typeof BoutiqueRoute
+  '/calendrier': typeof CalendrierRoute
+  '/competitions': typeof CompetitionsRoute
   '/equipe': typeof EquipeRoute
+  '/medias': typeof MediasRoute
+  '/partenaires': typeof PartenairesRoute
+  '/presse': typeof PresseRoute
   '/recrutement': typeof RecrutementRoute
   '/resultats': typeof ResultatsRoute
+  '/soutenir': typeof SoutenirRoute
+  '/staff': typeof StaffRoute
+  '/statistiques': typeof StatistiquesRoute
+  '/support': typeof SupportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/actus': typeof ActusRoute
+  '/adversaires': typeof AdversairesRoute
   '/boutique': typeof BoutiqueRoute
+  '/calendrier': typeof CalendrierRoute
+  '/competitions': typeof CompetitionsRoute
   '/equipe': typeof EquipeRoute
+  '/medias': typeof MediasRoute
+  '/partenaires': typeof PartenairesRoute
+  '/presse': typeof PresseRoute
   '/recrutement': typeof RecrutementRoute
   '/resultats': typeof ResultatsRoute
+  '/soutenir': typeof SoutenirRoute
+  '/staff': typeof StaffRoute
+  '/statistiques': typeof StatistiquesRoute
+  '/support': typeof SupportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/boutique' | '/equipe' | '/recrutement' | '/resultats'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/actus'
+    | '/adversaires'
+    | '/boutique'
+    | '/calendrier'
+    | '/competitions'
+    | '/equipe'
+    | '/medias'
+    | '/partenaires'
+    | '/presse'
+    | '/recrutement'
+    | '/resultats'
+    | '/soutenir'
+    | '/staff'
+    | '/statistiques'
+    | '/support'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/boutique' | '/equipe' | '/recrutement' | '/resultats'
-  id: '__root__' | '/' | '/boutique' | '/equipe' | '/recrutement' | '/resultats'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/actus'
+    | '/adversaires'
+    | '/boutique'
+    | '/calendrier'
+    | '/competitions'
+    | '/equipe'
+    | '/medias'
+    | '/partenaires'
+    | '/presse'
+    | '/recrutement'
+    | '/resultats'
+    | '/soutenir'
+    | '/staff'
+    | '/statistiques'
+    | '/support'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/actus'
+    | '/adversaires'
+    | '/boutique'
+    | '/calendrier'
+    | '/competitions'
+    | '/equipe'
+    | '/medias'
+    | '/partenaires'
+    | '/presse'
+    | '/recrutement'
+    | '/resultats'
+    | '/soutenir'
+    | '/staff'
+    | '/statistiques'
+    | '/support'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ActusRoute: typeof ActusRoute
+  AdversairesRoute: typeof AdversairesRoute
   BoutiqueRoute: typeof BoutiqueRoute
+  CalendrierRoute: typeof CalendrierRoute
+  CompetitionsRoute: typeof CompetitionsRoute
   EquipeRoute: typeof EquipeRoute
+  MediasRoute: typeof MediasRoute
+  PartenairesRoute: typeof PartenairesRoute
+  PresseRoute: typeof PresseRoute
   RecrutementRoute: typeof RecrutementRoute
   ResultatsRoute: typeof ResultatsRoute
+  SoutenirRoute: typeof SoutenirRoute
+  StaffRoute: typeof StaffRoute
+  StatistiquesRoute: typeof StatistiquesRoute
+  SupportRoute: typeof SupportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -88,6 +260,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actus': {
+      id: '/actus'
+      path: '/actus'
+      fullPath: '/actus'
+      preLoaderRoute: typeof ActusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/adversaires': {
+      id: '/adversaires'
+      path: '/adversaires'
+      fullPath: '/adversaires'
+      preLoaderRoute: typeof AdversairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/boutique': {
       id: '/boutique'
       path: '/boutique'
@@ -95,11 +288,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BoutiqueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendrier': {
+      id: '/calendrier'
+      path: '/calendrier'
+      fullPath: '/calendrier'
+      preLoaderRoute: typeof CalendrierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitions': {
+      id: '/competitions'
+      path: '/competitions'
+      fullPath: '/competitions'
+      preLoaderRoute: typeof CompetitionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/equipe': {
       id: '/equipe'
       path: '/equipe'
       fullPath: '/equipe'
       preLoaderRoute: typeof EquipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medias': {
+      id: '/medias'
+      path: '/medias'
+      fullPath: '/medias'
+      preLoaderRoute: typeof MediasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partenaires': {
+      id: '/partenaires'
+      path: '/partenaires'
+      fullPath: '/partenaires'
+      preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presse': {
+      id: '/presse'
+      path: '/presse'
+      fullPath: '/presse'
+      preLoaderRoute: typeof PresseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recrutement': {
@@ -116,15 +344,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResultatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/soutenir': {
+      id: '/soutenir'
+      path: '/soutenir'
+      fullPath: '/soutenir'
+      preLoaderRoute: typeof SoutenirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/statistiques': {
+      id: '/statistiques'
+      path: '/statistiques'
+      fullPath: '/statistiques'
+      preLoaderRoute: typeof StatistiquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ActusRoute: ActusRoute,
+  AdversairesRoute: AdversairesRoute,
   BoutiqueRoute: BoutiqueRoute,
+  CalendrierRoute: CalendrierRoute,
+  CompetitionsRoute: CompetitionsRoute,
   EquipeRoute: EquipeRoute,
+  MediasRoute: MediasRoute,
+  PartenairesRoute: PartenairesRoute,
+  PresseRoute: PresseRoute,
   RecrutementRoute: RecrutementRoute,
   ResultatsRoute: ResultatsRoute,
+  SoutenirRoute: SoutenirRoute,
+  StaffRoute: StaffRoute,
+  StatistiquesRoute: StatistiquesRoute,
+  SupportRoute: SupportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
