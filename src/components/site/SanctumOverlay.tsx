@@ -14,6 +14,8 @@ import {
   YOUTUBE_URL,
 } from "@/data/elysium";
 import { useSceneControl } from "@/three/SceneContext";
+import { stationIndexForId } from "@/three/sanctumFlight";
+import { ABOUT_VALUES, DONATION_USES, PARTNER_TIERS, SANCTUM_POSTERS } from "@/data/sanctumContent";
 
 export function SanctumOverlay() {
   const { activeStation, inspectMode, flyToStation } = useSceneControl();
@@ -64,7 +66,7 @@ export function SanctumOverlay() {
               <Button variant="gold" size="md" onClick={() => flyToStation(1)}>
                 Explorer l&apos;univers 3D <ArrowDown size={15} aria-hidden="true" />
               </Button>
-              <Button variant="frame" size="md" onClick={() => flyToStation(6)}>
+              <Button variant="frame" size="md" onClick={() => flyToStation(stationIndexForId("recrutement"))}>
                 Nous rejoindre
               </Button>
             </div>
@@ -102,7 +104,7 @@ export function SanctumOverlay() {
                   EVA · Esports Virtual Arenas &amp; Rocket League
                 </p>
               </div>
-              <Button variant="gold" size="sm" onClick={() => flyToStation(3)}>
+              <Button variant="gold" size="sm" onClick={() => flyToStation(stationIndexForId("equipe"))}>
                 Voir l&apos;effectif <ArrowRight size={14} aria-hidden="true" />
               </Button>
             </div>
@@ -255,6 +257,68 @@ export function SanctumOverlay() {
                 </Button>
                 <span className="text-[0.7rem] text-muted-foreground">eliminate.fr</span>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* SALLES ÉDITORIALES (textes d'origine) */}
+        {SANCTUM_POSTERS[activeStation.id] && activeStation.id !== "manifeste" && (
+          <div key={activeStation.id} className="pointer-events-auto max-w-lg">
+            <div className="panel clip-blade p-5 sm:p-7">
+              <p className="eyebrow">{activeStation.code} · {SANCTUM_POSTERS[activeStation.id]!.eyebrow}</p>
+              <h2 className="mt-2 font-display text-xl font-black uppercase text-foreground sm:text-3xl">
+                {activeStation.label}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {SANCTUM_POSTERS[activeStation.id]!.subline}
+              </p>
+              {activeStation.id === "partenaires" && (
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {PARTNER_TIERS.map((tier) => (
+                    <div key={tier.id} className="border border-border/70 bg-background/60 p-2.5">
+                      <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">{tier.label}</p>
+                      <p className="font-display text-xs font-bold text-foreground sm:text-sm">{tier.price}</p>
+                      <p className="text-[0.65rem] text-muted-foreground">{tier.engagement}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {activeStation.id === "a-propos" && (
+                <ul className="mt-4 space-y-2">
+                  {ABOUT_VALUES.map((v) => (
+                    <li key={v.title} className="border-l border-primary/50 pl-3 text-xs text-muted-foreground">
+                      <span className="font-display font-bold uppercase text-foreground">{v.title}</span> — {v.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {activeStation.id === "soutenir" && (
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  {DONATION_USES.map((u) => (
+                    <div key={u.title} className="border border-border/70 bg-background/60 p-2.5">
+                      <p className="font-display text-[0.7rem] font-bold uppercase text-foreground">{u.title}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {activeStation.id === "support" && (
+                <div className="mt-5">
+                  <Button variant="discord" size="sm" asChild>
+                    <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                      Réponse la plus rapide : Discord <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </Button>
+                </div>
+              )}
+              {activeStation.id === "presse" && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["logo-horizontal-white.png", "logo-vertical-gold.png", "logo-icon-gold.png", "wordmark-gold.png"].map((f) => (
+                    <a key={f} href={`/brand/${f}`} download className="clip-blade-sm border border-border px-2.5 py-1 font-label text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground hover:text-primary">
+                      {f.replace(".png", "")}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

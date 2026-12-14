@@ -106,15 +106,15 @@ export function createGoldMaterialBundle(): GoldMaterialBundle {
   const faceMaterial = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color("#e3c572"),
     metalness: 0.92,
-    roughness: 0.3,
+    roughness: 0.34,
     roughnessMap: brushedMap,
     bumpMap: brushedMap,
     bumpScale: 0.018,
     clearcoat: 0.68,
     clearcoatRoughness: 0.24,
-    envMapIntensity: 1.95,
+    envMapIntensity: 1.45,
     emissive: new THREE.Color("#523c10"),
-    emissiveIntensity: 0.24,
+    emissiveIntensity: 0.1,
   });
 
   const bevelMaterial = new THREE.MeshPhysicalMaterial({
@@ -123,9 +123,9 @@ export function createGoldMaterialBundle(): GoldMaterialBundle {
     roughness: 0.24,
     clearcoat: 0.85,
     clearcoatRoughness: 0.26,
-    envMapIntensity: 2.2,
+    envMapIntensity: 1.7,
     emissive: new THREE.Color("#6b4e16"),
-    emissiveIntensity: 0.28,
+    emissiveIntensity: 0.12,
   });
 
   return {

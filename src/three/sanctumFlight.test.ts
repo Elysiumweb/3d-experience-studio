@@ -22,20 +22,20 @@ describe("Elysium 100% 3D Sanctum flight", () => {
     expect(end.logoExplode).toBe(0);
   });
 
-  it("flies physically deep along -Z through all 7 chambers", () => {
+  it("flies physically deep along -Z through all public chambers", () => {
     const start = sampleFlight(0, false);
     const mid = sampleFlight(3, false);
     const end = sampleFlight(MAX_FLIGHT_INDEX, false);
     expect(mid.camera.z).toBeLessThan(start.camera.z - 50);
     expect(end.camera.z).toBeLessThan(mid.camera.z - 50);
-    expect(SANCTUM_STATIONS).toHaveLength(7);
+    expect(SANCTUM_STATIONS).toHaveLength(19);
   });
 
   it("maps public routes to their matching 3D chambers", () => {
     expect(stationIndexForRoute("/")).toBe(0);
-    expect(stationIndexForRoute("/equipe")).toBe(3);
-    expect(stationIndexForRoute("/resultats")).toBe(4);
-    expect(stationIndexForRoute("/boutique")).toBe(5);
-    expect(stationIndexForRoute("/recrutement")).toBe(6);
+    for (const route of ["/actus", "/medias", "/staff", "/adversaires", "/competitions", "/statistiques", "/calendrier", "/partenaires", "/presse", "/a-propos", "/support", "/soutenir", "/equipe", "/resultats", "/boutique"]) {
+      expect(SANCTUM_STATIONS[stationIndexForRoute(route)]?.route).toBe(route);
+    }
+    expect(stationIndexForRoute("/recrutement")).toBe(MAX_FLIGHT_INDEX);
   });
 });
