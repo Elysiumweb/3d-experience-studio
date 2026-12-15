@@ -108,6 +108,8 @@ function EmblemMonument({
   const spinner = useRef<THREE.Group>(null);
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
   const sweepLight = useRef<THREE.PointLight>(null);
+  const architectureLight = useRef<THREE.DirectionalLight>(null);
+  const architectureTarget = useMemo(() => new THREE.Object3D(), []);
   const lookVec = useMemo(() => new THREE.Vector3(), []);
   const filamentGeo = useMemo(() => {
     const g = new THREE.BufferGeometry();
@@ -181,7 +183,8 @@ function EmblemMonument({
     const targetX = inspectMode ? sample.camera.x : sample.logoPos.x;
     const targetY = inspectMode ? sample.camera.y + 0.1 : sample.logoPos.y;
     const targetZ = inspectMode ? sample.camera.z - 6.6 : sample.logoPos.z;
-    const baseScale = inspectMode ? (compact ? 0.64 : 1.06) : sample.logoScale;
+    const portraitDesktop = !compact && state.size.height > state.size.width;
+    const baseScale = inspectMode ? (compact ? 0.64 : 1.06) : sample.logoScale * (portraitDesktop ? 0.65 : 1);
     const fitScale = Math.min(baseScale, (state.viewport.width * 0.82) / EMBLEM_WIDTH);
     const wantExplode = manualExplode
       ? Math.max(1.18, sample.logoExplode + 0.85)
@@ -247,6 +250,10 @@ function EmblemMonument({
     posAttr.needsUpdate = true;
     filamentMat.opacity = Math.min(0.42, Math.max(0, (e - 0.16) * 0.42));
 
+    architectureTarget.position.set(c.camX, -1.3, c.camZ - 12);
+    if (architectureLight.current) {
+      architectureLight.current.position.set(c.camX - 4, 8.2, c.camZ + 2);
+    }
     if (sweepLight.current) {
       sweepLight.current.position.set(
         c.x + Math.cos(t * 0.7) * 3.8,
@@ -263,6 +270,23 @@ function EmblemMonument({
 
   return (
     <>
+      <primitive object={architectureTarget} />
+      <directionalLight
+        ref={architectureLight}
+        target={architectureTarget}
+        intensity={1.4}
+        color="#e5ecee"
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-camera-left={-12}
+        shadow-camera-right={12}
+        shadow-camera-top={12}
+        shadow-camera-bottom={-12}
+        shadow-camera-near={0.5}
+        shadow-camera-far={45}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.045}
+      />
       <pointLight ref={sweepLight} intensity={16} distance={18} decay={2} color="#fff2c9" />
       <group ref={root}>
         <mesh position={[0, 0, -1.6]} renderOrder={-2}>
@@ -292,6 +316,8 @@ function EmblemMonument({
               }}
               geometry={s.geometry}
               material={matPair}
+              castShadow
+              receiveShadow
             />
           ))}
           <primitive object={filamentObj} />
@@ -382,6 +408,7 @@ export default function EmblemScene({ pathname }: { pathname: string }) {
       }}
     >
       <Canvas
+        shadows
         dpr={[1, 1.75]}
         camera={{ position: [-0.35, 0.45, 9.6], fov: 38, near: 0.1, far: 140 }}
         gl={{
@@ -395,8 +422,8 @@ export default function EmblemScene({ pathname }: { pathname: string }) {
         <color attach="background" args={[BG]} />
         <fog attach="fog" args={[BG, 14, 54]} />
         <ambientLight intensity={0.38} color="#fff5dc" />
-        <hemisphereLight args={["#fff2cf", "#241b0c", 0.65]} />
-        <directionalLight position={[6, 10, 8]} intensity={2.3} color="#fff2d1" />
+        <hemisphereLight args={["#dce4e8", "#171510", 0.65]} />
+        <directionalLight position={[6, 10, 8]} intensity={1.7} color="#f5f2e9" />
         <directionalLight position={[-6, 4, -8]} intensity={0.95} color={BRONZE} />
         {[48, 120, 192, 264, 336, 408].map((z) => (
           <pointLight key={z} position={[0, 4, -z]} intensity={16} distance={30} decay={2} color={GOLD} />
@@ -408,7 +435,7 @@ export default function EmblemScene({ pathname }: { pathname: string }) {
             intensity={2.2}
             position={[0.5, 1.2, 8]}
             scale={[14, 9, 1]}
-            color="#f8e19d"
+            color="#eee8d6"
           />
           <Lightformer
             intensity={1.7}

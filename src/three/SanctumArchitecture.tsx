@@ -205,7 +205,7 @@ export function SanctumArchitecture({ reduced }: { reduced: boolean }) {
       seamsRef.current.setMatrixAt(row, dummy.matrix);
     }
     for (const ref of [pillarsRef, stripsRef, wallsRef, ribsRef, seamsRef]) {
-      ref.current!.instanceMatrix.needsUpdate = true;
+      if (ref.current) ref.current.instanceMatrix.needsUpdate = true;
     }
   }, [dummy, pillarRows]);
 
@@ -220,7 +220,7 @@ export function SanctumArchitecture({ reduced }: { reduced: boolean }) {
         dummy.rotation.set(t * 0.1 + i, t * 0.14 + i * 0.4, i * 0.2);
         dummy.scale.set(b.sx, b.sy, b.sx);
         dummy.updateMatrix();
-        shardsRef.current!.setMatrixAt(i, dummy.matrix);
+        shardsRef.current?.setMatrixAt(i, dummy.matrix);
       });
       shardsRef.current.instanceMatrix.needsUpdate = true;
     }
@@ -231,7 +231,7 @@ export function SanctumArchitecture({ reduced }: { reduced: boolean }) {
         dummy.rotation.set(t * 0.4 + i, t * 0.3 + i * 0.5, 0);
         dummy.scale.setScalar(g.s);
         dummy.updateMatrix();
-        goldDustRef.current!.setMatrixAt(i, dummy.matrix);
+        goldDustRef.current?.setMatrixAt(i, dummy.matrix);
       });
       goldDustRef.current.instanceMatrix.needsUpdate = true;
     }
@@ -352,7 +352,8 @@ export function SanctumArchitecture({ reduced }: { reduced: boolean }) {
       ))}
 
       {genericPosters.map((station, index) => {
-        const copy = SANCTUM_POSTERS[station.id]!;
+        const copy = SANCTUM_POSTERS[station.id];
+        if (!copy) return null;
         const logoX = station.logoOffsetDesktop.x;
         const side = logoX > 0 ? -1 : 1;
         return (

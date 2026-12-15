@@ -226,9 +226,13 @@ export function createMonolithPlaqueTexture(
 
     const lines = headline.toUpperCase().split("\n");
     const longest = Math.max(...lines.map((line) => line.length));
-    const fontSize = Math.min(100, Math.max(62, 720 / Math.max(7, longest)));
+    let fontSize = Math.min(100, Math.max(48, 720 / Math.max(7, longest)));
     ctx.font = `900 ${fontSize}px 'Orbitron', sans-serif`;
-    ctx.letterSpacing = "-2px";
+    while (fontSize > 32 && lines.some((line) => ctx.measureText(line).width > w - 128)) {
+      fontSize -= 2;
+      ctx.font = `900 ${fontSize}px 'Orbitron', sans-serif`;
+    }
+    ctx.letterSpacing = "0px";
     lines.forEach((line, index) => {
       const y = 276 + index * (fontSize + 12);
       ctx.fillStyle = "rgba(0,0,0,0.7)";

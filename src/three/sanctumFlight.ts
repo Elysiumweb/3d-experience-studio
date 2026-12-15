@@ -156,8 +156,9 @@ export function sampleFlight(progress: number, compact: boolean): FlightSample {
   const clamped = Math.max(0, Math.min(MAX_FLIGHT_INDEX, progress));
   const i = Math.min(MAX_FLIGHT_INDEX - 1, Math.floor(clamped));
   const frac = smoothstep(clamped - i);
-  const a = SANCTUM_STATIONS[i]!;
-  const b = SANCTUM_STATIONS[i + 1]!;
+  const a = SANCTUM_STATIONS[i];
+  const b = SANCTUM_STATIONS[i + 1];
+  if (!a || !b) throw new Error("Missing Sanctum station");
 
   const camA = compact ? a.camCompact : a.camDesktop;
   const camB = compact ? b.camCompact : b.camDesktop;
@@ -181,7 +182,7 @@ export function sampleFlight(progress: number, compact: boolean): FlightSample {
   const transitLift = frac <= 0 || frac >= 1 ? 0 : Math.sin(frac * Math.PI) * 0.35;
   const logoExplode = lerp(a.logoExplode, b.logoExplode, frac) + transitLift;
   const logoTiltY = lerp(a.logoTiltY, b.logoTiltY, frac);
-  const activeStation = SANCTUM_STATIONS[Math.round(clamped)]!;
+  const activeStation = SANCTUM_STATIONS[Math.round(clamped)] ?? a;
 
   return { camera, lookAt, logoPos, logoScale, logoExplode, logoTiltY, activeStation };
 }

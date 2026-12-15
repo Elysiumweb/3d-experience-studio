@@ -143,7 +143,7 @@ function AppChrome() {
     const onWheel = (e: WheelEvent) => {
       if (inspectMode) return;
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+      if (target && (target.closest("[data-spatial-scroll]") || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
       e.preventDefault();
       const delta = Math.max(-0.45, Math.min(0.45, e.deltaY * 0.0014));
       targetProgressRef.current = Math.max(

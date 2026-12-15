@@ -32,7 +32,8 @@ export function SanctumOverlay() {
 
   const players =
     teamFilter === "Tous" ? SAMPLE_PLAYERS : SAMPLE_PLAYERS.filter((p) => p.game === teamFilter);
-  const item = SHOP_ITEMS[shopIdx] ?? SHOP_ITEMS[0]!;
+  const item = SHOP_ITEMS[shopIdx] ?? SHOP_ITEMS[0];
+  const poster = SANCTUM_POSTERS[activeStation.id];
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -209,7 +210,7 @@ export function SanctumOverlay() {
         {/* 06 · BOUTIQUE */}
         {activeStation.id === "boutique" && (
           <div key="boutique" className="pointer-events-auto ml-auto max-w-lg">
-            <div className="panel clip-blade p-5 sm:p-7">
+            <div data-spatial-scroll className="panel clip-blade max-h-[65vh] overflow-y-auto p-5 sm:p-7">
               <div className="flex items-center justify-between gap-2">
                 <p className="eyebrow">06 · Official Merch 2026</p>
                 <div className="flex gap-1.5">
@@ -262,28 +263,40 @@ export function SanctumOverlay() {
         )}
 
         {/* SALLES ÉDITORIALES (textes d'origine) */}
-        {SANCTUM_POSTERS[activeStation.id] && activeStation.id !== "manifeste" && (
+        {poster && activeStation.id !== "manifeste" && (
           <div key={activeStation.id} className="pointer-events-auto max-w-lg">
-            <div className="panel clip-blade p-5 sm:p-7">
-              <p className="eyebrow">{activeStation.code} · {SANCTUM_POSTERS[activeStation.id]!.eyebrow}</p>
+            <div data-spatial-scroll className="panel clip-blade max-h-[65vh] overflow-y-auto p-5 sm:p-7">
+              <p className="eyebrow">{activeStation.code} · {poster.eyebrow}</p>
               <h2 className="mt-2 font-display text-xl font-black uppercase text-foreground sm:text-3xl">
-                {activeStation.label}
+                {poster.eyebrow}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {SANCTUM_POSTERS[activeStation.id]!.subline}
+                {poster.subline}
               </p>
+              {["actus", "medias", "staff", "adversaires", "competitions", "statistiques", "calendrier"].includes(activeStation.id) && (
+                <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">Les archives d’origine ne sont pas encore connectées à cette salle.</p>
+              )}
+              {activeStation.id === "medias" && (
+                <div className="mt-4 flex gap-2">
+                  <Button variant="frame" size="sm" asChild><a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">YouTube <ExternalLink size={12} /></a></Button>
+                  <Button variant="frame" size="sm" asChild><a href={TWITCH_URL} target="_blank" rel="noopener noreferrer">Twitch <ExternalLink size={12} /></a></Button>
+                </div>
+              )}
               {activeStation.id === "partenaires" && (
                 <div className="mt-4 grid grid-cols-3 gap-2">
                   {PARTNER_TIERS.map((tier) => (
                     <div key={tier.id} className="border border-border/70 bg-background/60 p-2.5">
                       <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">{tier.label}</p>
                       <p className="font-display text-xs font-bold text-foreground sm:text-sm">{tier.price}</p>
+                      <p className="text-[0.65rem] text-muted-foreground">/ mois</p>
                       <p className="text-[0.65rem] text-muted-foreground">{tier.engagement}</p>
                     </div>
                   ))}
                 </div>
               )}
               {activeStation.id === "a-propos" && (
+                <div>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Elysium est née en 2026 d'une conviction simple : rien n'est donné, tout se mérite. Des arènes physique du EVA au terrain virtuel de Rocket League, l'association construit un esport exigeant, porté par des bénévoles et des joueurs qui partagent le même standard.</p>
                 <ul className="mt-4 space-y-2">
                   {ABOUT_VALUES.map((v) => (
                     <li key={v.title} className="border-l border-primary/50 pl-3 text-xs text-muted-foreground">
@@ -291,15 +304,21 @@ export function SanctumOverlay() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Elysium est une association loi 1901 (RNA : W772011943) composée d'un bureau, de manageurs, de joueurs et de bénévoles. Chaque pôle (EVA, Rocket League) dispose de son propre encadrement.</p>
+                </div>
               )}
               {activeStation.id === "soutenir" && (
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   {DONATION_USES.map((u) => (
                     <div key={u.title} className="border border-border/70 bg-background/60 p-2.5">
                       <p className="font-display text-[0.7rem] font-bold uppercase text-foreground">{u.title}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{u.text}</p>
                     </div>
                   ))}
                 </div>
+              )}
+              {activeStation.id === "soutenir" && (
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">100 % des dons sont affectés au fonctionnement sportif et associatif d'Elysium. Aucun reversement personnel.</p>
               )}
               {activeStation.id === "support" && (
                 <div className="mt-5">
